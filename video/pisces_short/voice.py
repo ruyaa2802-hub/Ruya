@@ -15,14 +15,15 @@ SR = 44100
 FPS = 30
 DUR = 30.0
 
-# (start time in seconds, line)
+# (start time in seconds, speaker, line)  M = Mira (on screen, lip-synced), N = narrator
 LINES = [
-    (0.70, "Balık burcu, tek bir kişi değil."),
-    (4.80, "İki zıt yöne yüzen... tek bir okyanus."),
-    (10.00, "Sezgileri radardan güçlü. Sınırları ise... sudan."),
-    (15.60, "Gerçeklik ona sığ gelir. O yüzden derinde yaşar."),
-    (21.00, "Bilimsel not: Balıkların hafızası üç saniye değil. Aylarca sürer."),
-    (25.95, "Yani o mesajı... hâlâ hatırlıyor."),
+    (0.80, "M", "Balık burcuyum. Evet, hep böyle."),
+    (3.30, "N", "Simgesi, zıt yöne yüzen iki balık. Kararsızlık mı? Bizde aile geleneği."),
+    (8.40, "N", "Empati seviyesi: başkasının derdinde boğulmak. Kelimenin tam anlamıyla."),
+    (13.80, "N", "Bir planı var. Planın da bir hayali var."),
+    (22.10, "M", "Mesaja nokta koyma. Ciddiyim."),
+    (24.75, "N", "Yöneticisi Neptün: görülmeden, matematikle bulunan ilk gezegen."),
+    (28.3, "M", "Gördün mü? Sezgi."),
 ]
 
 
@@ -38,23 +39,27 @@ def read_wav(path):
 def main():
     os.makedirs(BUILD, exist_ok=True)
     track = np.zeros(int(DUR * SR), np.float32)
+    mira = np.zeros(int(DUR * SR), np.float32)
     meta = []
-    for i, (start, text) in enumerate(LINES, 1):
+    for i, (start, spk, text) in enumerate(LINES, 1):
         raw = os.path.join(BUILD, f"raw_{i}.wav")
         line = os.path.join(BUILD, f"line_{i}.wav")
-        subprocess.run(["python3", "-m", "piper", "-m", VOICE, "--length-scale", "0.95",
+        subprocess.run(["python3", "-m", "piper", "-m", VOICE, "--length-scale", "0.88" if spk == "M" else "0.8",
                         "--sentence-silence", "0.15", "-f", raw], input=text.encode(), check=True,
                        stderr=subprocess.DEVNULL)
         # slightly brighter, airier "water spirit" timbre; trim silence
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
-                        "asetrate=22050*0.94,aresample=44100,atempo=1/0.94,"
+                        ("asetrate=22050*1.22,aresample=44100,atempo=1/1.22," if spk == "M" else "asetrate=22050*0.94,aresample=44100,atempo=1/0.94,")
+                        + 
                         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
                         "silenceremove=start_periods=1:start_threshold=-45dB,areverse",
                         "-ac", "1", "-ar", str(SR), line], check=True)
         d = read_wav(line)
         i0 = int(start * SR)
         track[i0:i0 + len(d)] += d[: len(track) - i0]
-        meta.append({"start": start, "end": start + len(d) / SR, "text": text})
+        if spk == "M":
+            mira[i0:i0 + len(d)] += d[: len(track) - i0]
+        meta.append({"start": start, "end": start + len(d) / SR, "text": text, "speaker": spk})
         print(f"line {i}: {start:.2f}-{start + len(d) / SR:.2f}s")
 
     track = track / (np.abs(track).max() + 1e-9) * 0.9
@@ -72,7 +77,7 @@ def main():
     o_s = 0.0
     for f in range(n):
         c = f * hop + hop // 2
-        seg = track[max(0, c - win // 2): c + win // 2]
+        seg = mira[max(0, c - win // 2): c + win // 2] / (np.abs(mira).max() + 1e-9) * 0.9
         rms = float(np.sqrt(np.mean(seg ** 2))) if len(seg) else 0.0
         db = 20 * np.log10(rms + 1e-6)
         target = float(np.clip((db + 42) / 26, 0, 1))
