@@ -1,5 +1,6 @@
 {
-  "name": "pisces_short", "private": true,
+  "name": "pisces_short",
+  "private": true,
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -11,7 +12,10 @@
   "license": "ISC",
   "dependencies": {
     "@fontsource/baloo-2": "^5.1.0",
+    "@fontsource/cinzel": "^5.1.0",
     "@fontsource/cinzel-decorative": "^5.1.0",
+    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/manrope": "^5.1.0",
     "three": "^0.170.0"
   }
 }

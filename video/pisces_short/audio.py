@@ -238,7 +238,7 @@ for i in range(16):
 # comedy pizzicato walk (bouncy, a bit tense)
 walk = [50, 57, 53, 57, 50, 57, 53, 57, 46, 53, 50, 53, 46, 53, 50, 53]
 for i in range(24):
-    music.add(15.6 + i * 0.25, pizz(walk[i % 16]), 0.35, pan=-0.3)
+    music.add(15.6 + i * 0.25, pizz(walk[i % 16]), 0.22, pan=-0.3)
     if i % 2 == 1:
         music.add(15.6 + i * 0.25, pizz(walk[i % 16] + 24, 0.2), 0.12, pan=0.4)
 # timpani / taiko accents
@@ -288,22 +288,17 @@ sfx.add(17.35, slide(500, 2200, 0.45), 0.08)                           # dot lau
 sfx.add(17.35, whoosh(0.5, True, 600, 8000), 0.2)
 sfx.add(17.75, slide(2400, 300, 1.6), 0.07, pan=-0.3)                  # meteor whistle
 sfx.add(18.2, whoosh(1.15, True, 100, 3000), 0.3)                      # meteor roar
-sfx.add(17.9, slide(800, 1500, 0.35, vib=0.02), 0.05)                  # panic squeak
-sfx.add(18.45, boing(0.5, 220), 0.2)                                   # dives behind jelly
+sfx.add(18.45, whoosh(0.35, False, 300, 3000), 0.15)                   # slides behind jelly
 boom_n = int(2.0 * SR)
 boom = lp(rng.standard_normal(boom_n), 250) * np.exp(-np.arange(boom_n) / SR * 2.2)
 sfx.add(19.35, boom, 1.2)
 sfx.add(19.35, sparkle(1.0, 79, 8), 0.12)
-sfx.add(20.4, blip(900, 500, 0.12), 0.15)                              # tiny jelly "eep"
-sfx.add(20.6, blip(1100, 1700, 0.08), 0.12)
 # ENDING
 sfx.add(21.5, whoosh(0.5, True, 300, 6000), 0.22)
-sfx.add(22.35, boing(0.6, 150), 0.25)                                  # bubble hug squish
+sfx.add(22.35, sparkle(0.6, 88, 5), 0.1)                               # bubble hug
 sfx.add(22.75, sparkle(1.6, 86, 22), 0.2)                              # rainbow explosion
 sfx.add(22.75, whoosh(1.0, False, 200, 9000), 0.3)
 sfx.add(22.75, drum(45, 1.6, 0.5), 0.5)
-sfx.add(24.9, blip(300, 260, 0.08), 0.12)                              # odd fish blink
-sfx.add(26.2, blip(330, 280, 0.08), 0.12)
 # FINAL
 sfx.add(26.9, whoosh(0.6, True, 200, 9000), 0.3)
 
