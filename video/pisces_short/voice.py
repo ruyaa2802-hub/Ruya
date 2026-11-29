@@ -17,11 +17,12 @@ DUR = 30.0
 
 # (start time in seconds, line)
 LINES = [
-    (0.45, "Zodyak'ın en duygusal burcu, neden sürekli başka bir dünyada yaşıyor?"),
-    (4.90, "Ben Balık burcuyum. Efsaneye göre Afrodit ve Eros, bir canavardan kaçarken balığa dönüşmüşlerdi."),
-    (11.15, "Su grubuyum. Sezgilerim güçlü, hayal dünyam ise biraz kontrolsüz."),
-    (15.95, "Birinin mesajına nokta koyması bile, benim için duygusal bir deprem."),
-    (24.30, "Bazen rüyamda gördüğüm balığı bile özlüyorum."),
+    (0.70, "Balık burcu, tek bir kişi değil."),
+    (4.80, "İki zıt yöne yüzen... tek bir okyanus."),
+    (10.00, "Sezgileri radardan güçlü. Sınırları ise... sudan."),
+    (15.60, "Gerçeklik ona sığ gelir. O yüzden derinde yaşar."),
+    (21.00, "Bilimsel not: Balıkların hafızası üç saniye değil. Aylarca sürer."),
+    (25.95, "Yani o mesajı... hâlâ hatırlıyor."),
 ]
 
 
@@ -41,12 +42,12 @@ def main():
     for i, (start, text) in enumerate(LINES, 1):
         raw = os.path.join(BUILD, f"raw_{i}.wav")
         line = os.path.join(BUILD, f"line_{i}.wav")
-        subprocess.run(["python3", "-m", "piper", "-m", VOICE, "--length-scale", "0.88",
+        subprocess.run(["python3", "-m", "piper", "-m", VOICE, "--length-scale", "0.95",
                         "--sentence-silence", "0.15", "-f", raw], input=text.encode(), check=True,
                        stderr=subprocess.DEVNULL)
         # slightly brighter, airier "water spirit" timbre; trim silence
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
-                        "asetrate=22050*1.1,aresample=44100,atempo=1/1.1,"
+                        "asetrate=22050*0.94,aresample=44100,atempo=1/0.94,"
                         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
                         "silenceremove=start_periods=1:start_threshold=-45dB,areverse",
                         "-ac", "1", "-ar", str(SR), line], check=True)
