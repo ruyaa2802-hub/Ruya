@@ -23,3 +23,10 @@ python3 audio.py                 # music, SFX, ducking mix
 ffmpeg -framerate 30 -i build/frames/f_%04d.jpg -i build/soundtrack.wav -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest pisces_short.mp4
 ```
 Preview single frames: `node render.js --stills 2.5,12 outDir`.
+
+## v3: "PISCES — İki Okyanus" (surrealist art direction, current)
+Narration-led (no talking character): colossal fish silhouettes under Snell's window, two fish tethered by a silver cord,
+a lone marble doorway onto an above-water sky with water walls and sonar rings, a top-down vertigo spiral staircase
+toward an underwater moon, a museum of memories in glass spheres, and a goldfish punchline. Palette: petrol blue,
+deep teal, silver, cold white; the goldfish is the only warm accent. Score: `score.py` (writes `build/score_novoice.wav`
+and `build/score_vo.wav`). Outputs: `pisces_short_sessiz.mp4` (music + SFX), `pisces_short.mp4` (temporary TTS narration).
