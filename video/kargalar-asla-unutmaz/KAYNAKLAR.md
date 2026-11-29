@@ -21,7 +21,8 @@
 "Karga çekimi: Paul Danese, Wikimedia Commons, CC BY-SA 4.0."
 
 ## Ses
-- Anlatım: Microsoft Edge sinirsel TTS (ücretsiz), ses `tr-TR-AhmetNeural`, yavaşlatılmış ve pesleştirilmiş.
+- Anlatım: Kullanıcının ElevenLabs'te ürettiği ses; cümlelere bölünüp sahnelere yerleştirildi.
+- Altyazı: Videoya gömülü (Inter, kelime zamanları yerel Whisper ile çıkarıldı). Ayrıca `altyazi.srt` olarak da mevcut.
 - Karga sesleri: Commons çekiminin kendi orijinal sesi (S3'teki alarm ötüşü görüntüyle senkron).
 - Yağmur ve sürü ambiyansı: ilgili Pexels kliplerinin kendi sesleri.
 - Müzik, rüzgâr ve kanat sesleri: `uretim/music.py` ve `uretim/sfx.py` ile prosedürel olarak üretildi (telif yok).

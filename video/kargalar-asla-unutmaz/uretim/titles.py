@@ -26,5 +26,5 @@ def title(text, y, size, name, track=0.16, line=True):
     out.save(name)
 
 title('KARGALAR UNUTMAZ.', 1290, 78, 'title1.png')
-title('SENİ HATIRLIYOR.', 1530, 82, 'title2.png')
+title('SENİ HATIRLIYOR.', 1290, 82, 'title2.png')
 print('ok')
