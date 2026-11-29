@@ -311,6 +311,9 @@ sfx.add(26.9, whoosh(0.6, True, 200, 9000), 0.3)
 with wave.open(os.path.join(BUILD, "voice_track.wav")) as w:
     voice = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
 voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
+NOVOICE = os.environ.get("NOVOICE") == "1"
+if NOVOICE:
+    voice = np.zeros(N)
 voice = hp(voice, 90)
 # presence boost + gentle airy reverb
 voice = voice + 0.25 * bp(voice, 2500, 6000)
@@ -325,6 +328,9 @@ active = np.clip(lvl / 0.02, 0, 1)
 duck_win = int(0.35 * SR)
 active = np.convolve(active, np.ones(duck_win) / duck_win, mode="same")
 duck = 1 - 0.68 * np.clip(active * 1.5, 0, 1)
+if NOVOICE:
+    duck = np.ones(N)
+    active = np.zeros(N)
 
 mL = reverb(music.L, 0.35) * duck
 mR = reverb(music.R, 0.35) * duck
@@ -338,8 +344,8 @@ def norm(x):
 
 mm = max(np.max(np.abs(mL)), np.max(np.abs(mR)))
 ss = max(np.max(np.abs(sL)), np.max(np.abs(sR)))
-L = 0.42 * mL / mm + 0.38 * sL / ss + 0.95 * norm(voice_l)
-R = 0.42 * mR / mm + 0.38 * sR / ss + 0.95 * norm(voice_r)
+L = 0.42 * mL / mm + 0.38 * sL / ss + (0 if NOVOICE else 0.95) * norm(voice_l)
+R = 0.42 * mR / mm + 0.38 * sR / ss + (0 if NOVOICE else 0.95) * norm(voice_r)
 fade = np.minimum(1, np.minimum(tt / 0.02, (DUR - tt) / 0.5))
 L *= fade
 R *= fade
@@ -347,7 +353,7 @@ peak = max(np.max(np.abs(L)), np.max(np.abs(R)))
 L = np.tanh(L / peak * 1.1) * 0.95
 R = np.tanh(R / peak * 1.1) * 0.95
 data = (np.stack([L, R], axis=1) * 32767).astype(np.int16)
-with wave.open(os.path.join(BUILD, "soundtrack.wav"), "wb") as w:
+with wave.open(os.path.join(BUILD, "soundtrack_novoice.wav" if NOVOICE else "soundtrack.wav"), "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)
     w.setframerate(SR)
