@@ -70,6 +70,6 @@ sfx = np.zeros(len(t))   # synthetic purr removed (read as a growl)
 room = lp(rng.standard_normal(len(t)), 900)*.006
 sfx += room
 sfx[int(CUT*SR):] = 0
-sfx = sfx/np.abs(sfx).max()*.12
+sfx = sfx/np.abs(sfx).max()*.025
 wavfile.write('sfx.wav', SR, (np.stack([sfx, sfx], 1)*32767).astype(np.int16))
 print('ok')
