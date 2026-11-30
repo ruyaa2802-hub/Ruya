@@ -22,7 +22,7 @@ Humphrey ve ark. (2020), "The role of cat eye narrowing movements in cat–human
 
 ## Ses
 - Anlatım: Kullanıcının ElevenLabs'te ürettiği ses.
-- Müzik, mırlama ve oda ambiyansı: `uretim/music.py` ile prosedürel olarak üretildi (telif yok).
+- Müzik ve oda ambiyansı: `uretim/music.py` ile prosedürel olarak üretildi (telif yok).
 - Altyazı zamanlaması: yerel Whisper (faster-whisper small) kelime zaman damgaları.
 
 ## Fontlar

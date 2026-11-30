@@ -66,11 +66,10 @@ def purr(dur, at, g):
     body = lp(rng.standard_normal(n), 380) * pulses * breath
     e = np.minimum(1, tt/0.6) * np.minimum(1, (dur-tt)/0.6)
     out = np.zeros(len(t)); i = int(at*SR); out[i:i+n] = body*e*g; return out
-sfx = purr(5.6, 20.4, .55) + purr(6.2, 23.0, .45)
-sfx += purr(2.6, 2.4, .25)
+sfx = np.zeros(len(t))   # synthetic purr removed (read as a growl)
 room = lp(rng.standard_normal(len(t)), 900)*.006
 sfx += room
 sfx[int(CUT*SR):] = 0
-sfx = sfx/np.abs(sfx).max()*.5
+sfx = sfx/np.abs(sfx).max()*.12
 wavfile.write('sfx.wav', SR, (np.stack([sfx, sfx], 1)*32767).astype(np.int16))
 print('ok')
