@@ -11,9 +11,9 @@ ffmpeg -v error -y \
  [2]adelay=300|300[v1];[3]adelay=5150|5150[v2];[4]adelay=11850|11850[v3];[5]adelay=18450|18450[v4];
  [6]adelay=23450|23450[v5];[7]adelay=25750|25750[v6];
  [v1][v2][v3][v4][v5][v6]amix=inputs=6:normalize=0,
-   loudnorm=I=-18:TP=-2:LRA=7,highpass=f=70,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.5,equalizer=f=7500:t=q:w=1:g=-1.5,
+   loudnorm=I=-18:TP=-2:LRA=7,aresample=48000,highpass=f=70,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.5,equalizer=f=7500:t=q:w=1:g=-1.5,
    acompressor=threshold=-20dB:ratio=3:attack=8:release=180:makeup=3,
-   aecho=0.8:0.5:38|61:0.10|0.06,apad=whole_dur=30,atrim=0:30,
+   aecho=0.8:0.5:38|61:0.10|0.06,apad=whole_dur=30,atrim=0:30,asetpts=N/SR/TB,
    pan=stereo|c0=c0|c1=c0,asplit=2[vo][vosc];
  [0]volume=0.55[mus];
  [mus][vosc]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=450:makeup=1[musd];

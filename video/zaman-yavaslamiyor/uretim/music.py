@@ -24,13 +24,13 @@ SILENT = (19.55, 20.15)      # dead stop around "Hiçbiri okuyamadı" -> black f
 
 # drone: low C minor cluster
 drone = sum(a*np.sin(2*np.pi*f*t + .4*np.sin(2*np.pi*.06*t+f)) for f, a in [(32.7, 1), (49.0, .5), (65.4, .35), (77.8, .2)])
-drone = lp(drone, 180)*env([(0, .5), (5, .6), (11, .75), (18, .9), (19.5, .9), (20.2, .3), (22, .6), (26, .75), (CUT, 1)])
+drone = lp(drone, 180)*env([(0, .5), (5, .6), (11, .75), (18, .9), (19.5, .9), (20.2, .3), (22, .6), (26, .7), (28.55, .7), (CUT, 1)])
 
 # high glassy pad (tension), detuned minor second
 pad = np.zeros(N)
 for f in (523.25, 554.37, 783.99):
     pad += np.sin(2*np.pi*f*t + 2*np.sin(2*np.pi*.3*t))
-pad = lp(pad, 2500)*.018*env([(0, 0), (1.5, .6), (11, .8), (18.5, 1.0), (19.5, 1.0), (20.2, 0), (21, .4), (25, .7), (CUT, 1.3)])
+pad = lp(pad, 2500)*.018*env([(0, 0), (1.5, .6), (11, .8), (18.5, 1.0), (19.5, 1.0), (20.2, 0), (21, .4), (25, .65), (28.55, .65), (CUT, 1.3)])
 
 # clock ticks: regular, then stretching apart during "zamanın yavaşladığını" (3.2-5.6)
 def tick(g=1.0, f=2600):
@@ -69,13 +69,14 @@ imp = np.zeros(N); n = int(1.5*SR); ti = np.arange(n)/SR
 place(imp, np.sin(2*np.pi*(60*np.exp(-ti*2)+25)*ti)*np.exp(-ti*3)*.9 + lp(rng.standard_normal(n), 400)*np.exp(-ti*20)*.4, 19.5)
 
 # final rise
-r = env([(0, 0), (25.4, 0), (CUT, 1)])**2.2
+r = env([(0, 0), (25.4, 0), (28.0, .22), (28.6, .26), (CUT, 1)])**2.2
 rise = bp(rng.standard_normal(N), 400, 7000)*.07*r + .05*np.sin(2*np.pi*(110*np.clip(t-25.4, 0, None)+28*np.clip(t-25.4, 0, None)**2))*r
 
 mix = drone*.32 + pad + verb(ticks, .3)*.55 + hb*.5 + fl*.6 + wz + rise
 gate = np.ones(N); a, b = int(SILENT[0]*SR), int(SILENT[1]*SR)
 gate[a:b] = 0; f = int(.03*SR); gate[a-f:a] = np.linspace(1, 0, f); gate[b:b+f] = np.linspace(0, 1, f)
 mix = mix*gate + imp*.6        # impact rings into the silence
+mix *= env([(0, 1), (25.5, 1), (25.85, .38), (28.5, .38), (28.72, 1), (30, 1)])   # clear room for the last line
 mix[int(CUT*SR):] = 0; k = int(CUT*SR); mix[k-200:k] *= np.linspace(1, 0, 200)
 mix = np.tanh(mix*1.4)/1.4; mix = mix/np.abs(mix).max()*.88
 wavfile.write('music.wav', SR, (np.stack([mix, np.roll(mix, 240)], 1)*32767).astype(np.int16))

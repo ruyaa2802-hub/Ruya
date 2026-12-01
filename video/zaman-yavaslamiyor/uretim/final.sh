@@ -9,9 +9,9 @@ ffmpeg -v error -y \
  -i vo/vo_full.wav \
  -filter_complex "
  [2]
-   loudnorm=I=-18:TP=-2:LRA=7,highpass=f=70,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.5,equalizer=f=7500:t=q:w=1:g=-1.5,
+   loudnorm=I=-18:TP=-2:LRA=7,aresample=48000,highpass=f=70,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.5,equalizer=f=7500:t=q:w=1:g=-1.5,
    acompressor=threshold=-20dB:ratio=3:attack=8:release=180:makeup=3,
-   aecho=0.8:0.5:38|61:0.10|0.06,apad=whole_dur=30,atrim=0:30,
+   aecho=0.8:0.5:38|61:0.10|0.06,apad=whole_dur=30,atrim=0:30,asetpts=N/SR/TB,
    pan=stereo|c0=c0|c1=c0,asplit=2[vo][vosc];
  [0]volume=0.55[mus];
  [mus][vosc]sidechaincompress=threshold=0.03:ratio=5:attack=25:release=450:makeup=1[musd];
