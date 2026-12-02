@@ -1,0 +1,64 @@
+1
+00:00:00,130 --> 00:00:01,748
+İstanbul'a kar yağacak mı?
+
+2
+00:00:01,875 --> 00:00:03,785
+Bu hafta herkes bunu soruyor.
+
+3
+00:00:03,930 --> 00:00:04,928
+Ama cevap, çoğu zaman
+
+4
+00:00:04,948 --> 00:00:06,694
+son ana kadar belli olmuyor.
+
+5
+00:00:06,843 --> 00:00:08,041
+Çünkü İstanbul'un karı,
+
+6
+00:00:08,061 --> 00:00:09,168
+genellikle kuzeyden,
+
+7
+00:00:09,188 --> 00:00:10,988
+Karadeniz'in üzerinden gelir.
+
+8
+00:00:11,179 --> 00:00:12,141
+Soğuk hava,
+
+9
+00:00:12,161 --> 00:00:13,905
+görece ılık denizin üzerinden geçerken
+
+10
+00:00:13,925 --> 00:00:16,288
+nem toplar ve dar kar bantları oluşturur.
+
+11
+00:00:16,834 --> 00:00:18,232
+Rüzgârdaki küçük bir değişim,
+
+12
+00:00:18,252 --> 00:00:19,923
+karın hangi ilçeye düşeceğini;
+
+13
+00:00:19,943 --> 00:00:21,177
+birkaç derece ise
+
+14
+00:00:21,197 --> 00:00:23,325
+yağmur mu, kar mı olacağını belirler.
+
+15
+00:00:23,585 --> 00:00:25,966
+Şubat 2025'te İstanbul böyleydi.
+
+16
+00:00:26,112 --> 00:00:28,730
+Bu kez ne olacağını… gökyüzü söyleyecek.
+
