@@ -5,11 +5,12 @@
 Akış: "Hey, pişt!" girişi (0–1,9 sn) → kullanıcının seslendirmesi (1,9–23,8 sn) → 2027 ❤ kartı →
 "Bunu bir arkadaşına gönder" kapanışı.
 
-## Görüntüler (hepsi Pexels Lisansı, atıf zorunlu değil)
-6003988 (maytapla dans), 7033786 (saat), 6225265 (gece yarısını bekleyen kadın), 5717486 (hedef yazma),
-3188956 (maytaplı kadeh), 3188891 (partide telefon), 3403551 (gülen arkadaşlar), 5384660 (maytaplı çift),
-4063585 (gün doğumu), 5974752 (sarılan iki arkadaş), 4723080 (sarılan üç arkadaş), 6396005 (konfeti ve kadeh),
-17604846 (havai fişek izleyip sarılan çift), 5077164 (şehirde havai fişek).
+## Görüntüler (hepsi Pexels Lisansı, atıf zorunlu değil) — ikinci sürüm: gerçek hayattan, samimi çekimler
+5914895 (Londra'da melek ışıkları), 6171337 ve 6171338 (ışıklı caddede yürüyen insanlar), 10833065 (pencerede mum),
+5727551 (babasının kucağında ağaca yıldız takan çocuk), 6156216 (ağaç süsleyen kız), 10529564 (yılbaşı pazarı),
+3125200 (karda patene kayıp sarılan çift), 7481862 (karda köpek), 3266556 (ıslak sokakta yansıyan ışıklar),
+10529487 (atlıkarınca), 3683319 (buz pateni pisti), 17604846 (havai fişek izleyip sarılan çift),
+14440449 (parkta havai fişek izleyen kalabalık; yalnızca görüntüsü kullanıldı).
 
 ## Ses
 - Seslendirme: Kullanıcının ElevenLabs kaydı (sondaki kısa artık ses çıkarıldı).
