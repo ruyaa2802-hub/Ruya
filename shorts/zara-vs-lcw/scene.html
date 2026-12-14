@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ece – Zara vs LCW</title>
+<style>
+  :root {
+    --ink: #2A1A14; --cream: #EFE6D2; --paper: #FFFDF7; --yellow: #F2C14E;
+    --zara: #161616; --lcw: #2453A6; --green: #2E8B57; --red: #D64541; --mustard: #D9A441;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--ink); }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--cream); }
+  .scene { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .abs { position: absolute; transform-origin: 50% 50%; will-change: transform, opacity; }
+  .dots { background-color: var(--cream);
+    background-image: radial-gradient(rgba(42,26,20,.10) 2.2px, transparent 2.6px);
+    background-size: 34px 34px; }
+  .center-x { left: 0; width: 1080px; text-align: center; }
+  .label { font-weight: 800; font-size: 44px; letter-spacing: 6px; text-transform: uppercase; }
+  .huge { font-weight: 900; font-size: 230px; letter-spacing: -6px; line-height: 1; text-transform: uppercase; }
+  .stroke { -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; }
+  .pill { display: inline-block; padding: 14px 34px; border-radius: 999px; font-weight: 900; font-size: 48px;
+    border: 5px solid var(--ink); text-transform: uppercase; }
+  .card { background: var(--paper); border: 6px solid var(--ink); border-radius: 34px; box-shadow: 10px 12px 0 var(--ink); }
+
+  /* captions */
+  #captions { position: absolute; left: 50px; width: 980px; top: 1335px; text-align: center; z-index: 50; }
+  #captions .w { display: inline-block; margin: 0 12px; font-weight: 900; font-size: 88px; line-height: 1.12;
+    text-transform: uppercase; color: #fff; -webkit-text-stroke: 16px #111; paint-order: stroke fill;
+    letter-spacing: -1px; transform-origin: 50% 70%; }
+  #captions .w.on { color: var(--yellow); }
+
+  /* badge */
+  #badge { position: absolute; left: 44px; top: 96px; z-index: 40; display: flex; align-items: center; gap: 16px; }
+  #badge .face { width: 128px; height: 128px; border-radius: 50%; overflow: hidden; border: 6px solid var(--ink);
+    background: var(--yellow); }
+  #badge .name { background: var(--ink); color: var(--cream); font-weight: 900; font-size: 40px; padding: 10px 24px;
+    border-radius: 999px; letter-spacing: 3px; }
+
+  /* tee + tag */
+  .tee svg, .tag svg { width: 100%; height: 100%; overflow: visible; }
+  .tag-text { font-weight: 900; font-size: 60px; }
+
+  /* receipt */
+  #receipt { left: 100px; top: 230px; width: 880px; background: var(--paper); padding: 40px 46px 70px;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; color: #1d1d1d;
+    filter: drop-shadow(10px 14px 0 rgba(42,26,20,.9));
+    clip-path: polygon(0 0,100% 0,100% calc(100% - 22px),97.5% 100%,95% calc(100% - 22px),92.5% 100%,90% calc(100% - 22px),87.5% 100%,85% calc(100% - 22px),82.5% 100%,80% calc(100% - 22px),77.5% 100%,75% calc(100% - 22px),72.5% 100%,70% calc(100% - 22px),67.5% 100%,65% calc(100% - 22px),62.5% 100%,60% calc(100% - 22px),57.5% 100%,55% calc(100% - 22px),52.5% 100%,50% calc(100% - 22px),47.5% 100%,45% calc(100% - 22px),42.5% 100%,40% calc(100% - 22px),37.5% 100%,35% calc(100% - 22px),32.5% 100%,30% calc(100% - 22px),27.5% 100%,25% calc(100% - 22px),22.5% 100%,20% calc(100% - 22px),17.5% 100%,15% calc(100% - 22px),12.5% 100%,10% calc(100% - 22px),7.5% 100%,5% calc(100% - 22px),2.5% 100%,0 calc(100% - 22px)); }
+  #receipt h1 { font-size: 62px; text-align: center; letter-spacing: 4px; font-weight: 800; }
+  #receipt .sub { text-align: center; font-size: 28px; opacity: .7; margin-top: 6px; }
+  #receipt .hr { border-top: 4px dashed #1d1d1d; margin: 22px 0; opacity: .8; }
+  #receipt .row { display: flex; align-items: baseline; font-size: 37px; height: 60px; white-space: nowrap; overflow: hidden; }
+  #receipt .row .l { flex: none; }
+  #receipt .row .fill { flex: 1; border-bottom: 4px dotted rgba(0,0,0,.45); margin: 0 12px; transform: translateY(-8px); }
+  #receipt .row .r { flex: none; font-weight: 800; }
+  #receipt .row.total { font-weight: 900; font-size: 42px; height: 74px; padding: 6px 14px; margin: 4px -14px; border-radius: 10px; }
+  #receipt .row.total .l { font-weight: 900; }
+  #receipt .row.zara { background: rgba(46,139,87,.16); color: #17633a; }
+  #receipt .row.lcw { background: rgba(36,83,166,.14); color: #1b3f80; }
+  #receipt .row.gray .r { color: var(--red); }
+  #receipt .foot { font-size: 25px; opacity: .75; margin-top: 18px; text-align: center; white-space: nowrap; }
+  .stamp { font-family: "Inter"; font-weight: 900; font-size: 64px; padding: 6px 26px; border: 8px solid; border-radius: 14px;
+    letter-spacing: 4px; }
+
+  /* chart */
+  .chart text { font-family: "Inter"; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- HOOK -->
+  <section class="scene dots" id="s-hook">
+    <div class="abs center-x label" id="h-t1" style="top:300px;font-size:62px;letter-spacing:4px">İki beyaz tişört</div>
+    <div class="abs center-x" id="h-t2" style="top:282px"><span class="pill" style="background:var(--yellow);font-size:66px">6,5 kat fark!</span></div>
+    <div class="abs tee" id="h-teeL" style="left:110px;top:470px;width:390px;height:390px"></div>
+    <div class="abs tee" id="h-teeR" style="left:580px;top:470px;width:390px;height:390px"></div>
+    <div class="abs tag" id="h-tagL" style="left:150px;top:880px;width:320px;height:160px;transform-origin:10% 50%"></div>
+    <div class="abs tag" id="h-tagR" style="left:620px;top:880px;width:320px;height:160px;transform-origin:10% 50%"></div>
+    <div class="abs huge stroke" id="h-q" style="left:420px;top:540px;width:240px;text-align:center;font-size:300px;color:var(--yellow)">?</div>
+    <div class="abs center-x label" id="h-t3" style="top:1110px;font-size:50px;letter-spacing:3px">Kim daha çok kazanıyor?</div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="scene dots" id="s-intro">
+    <div class="abs" id="i-ece" style="left:160px;top:420px;width:760px;height:912px"></div>
+    <div class="abs center-x" id="i-name" style="top:250px"><span class="pill" style="background:var(--ink);color:var(--cream);font-size:72px;letter-spacing:8px">Ece</span></div>
+    <div class="abs center-x label" id="i-sub" style="top:370px;font-size:40px">etiketin arkasına bakıyoruz</div>
+    <div class="abs" id="i-left" style="left:0;top:0;width:540px;height:1920px;background:var(--zara)"></div>
+    <div class="abs" id="i-right" style="left:540px;top:0;width:540px;height:1920px;background:var(--lcw)"></div>
+    <div class="abs huge" id="i-zara" style="left:0;top:600px;width:540px;text-align:center;color:#fff;font-size:140px">ZARA</div>
+    <div class="abs huge" id="i-lcw" style="left:540px;top:600px;width:540px;text-align:center;color:#fff;font-size:140px">LCW</div>
+    <div class="abs" id="i-vs" style="left:420px;top:830px;width:240px;height:240px;border-radius:50%;background:var(--yellow);border:10px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:110px">VS</div>
+    <div class="abs center-x label" id="i-ring" style="top:330px;color:var(--cream);font-size:52px">Bugün ringde</div>
+  </section>
+
+  <!-- ZARA -->
+  <section class="scene" id="s-zara" style="background:var(--zara)">
+    <div class="abs center-x label" id="z-lbl" style="top:290px;color:var(--cream)">Zara'nın sırrı</div>
+    <div class="abs center-x huge" id="z-big" style="top:360px;color:var(--yellow);font-style:italic">HIZ</div>
+    <div class="abs" id="z-lines" style="left:40px;top:420px;width:280px;height:160px"></div>
+    <!-- part A: design -> store -->
+    <div class="abs card" id="z-a" style="left:90px;top:680px;width:900px;height:420px;padding:44px 50px">
+      <div style="display:flex;justify-content:space-between;font-weight:900;font-size:44px"><span>TASARIM</span><span>MAĞAZA</span></div>
+      <div style="position:relative;height:110px;margin-top:20px">
+        <div style="position:absolute;left:20px;right:20px;top:50px;height:12px;background:#ddd;border-radius:6px"></div>
+        <div id="z-bar" style="position:absolute;left:20px;top:50px;height:12px;width:0;background:var(--ink);border-radius:6px"></div>
+        <div id="z-dot" style="position:absolute;left:0;top:26px;width:60px;height:60px;border-radius:50%;background:var(--yellow);border:6px solid var(--ink)"></div>
+      </div>
+      <div id="z-weeks" style="text-align:center;margin-top:30px"><span class="pill" style="background:var(--yellow);font-size:58px">Birkaç hafta</span></div>
+    </div>
+    <!-- part B: nearby countries -->
+    <div class="abs center-x label" id="z-b-t" style="top:660px;color:var(--cream);font-size:42px">Üretim: yakın ülkeler</div>
+    <div class="abs" id="z-c0" style="left:120px;top:760px;width:400px"></div>
+    <div class="abs" id="z-c1" style="left:560px;top:760px;width:400px"></div>
+    <div class="abs" id="z-c2" style="left:120px;top:950px;width:400px"></div>
+    <div class="abs" id="z-c3" style="left:560px;top:950px;width:400px"></div>
+    <!-- part C: rules -->
+    <div class="abs" id="z-r0" style="left:140px;top:680px;width:800px"></div>
+    <div class="abs" id="z-r1" style="left:140px;top:850px;width:800px"></div>
+    <div class="abs" id="z-r2" style="left:140px;top:1020px;width:800px"></div>
+  </section>
+
+  <!-- LCW -->
+  <section class="scene" id="s-lcw" style="background:var(--lcw)">
+    <div class="abs center-x label" id="l-lbl" style="top:290px;color:var(--cream)">LCW'nin sırrı</div>
+    <div class="abs center-x huge" id="l-big" style="top:360px;color:var(--yellow)">ADET</div>
+    <div class="abs" id="l-grid" style="left:90px;top:640px;width:900px;height:450px"></div>
+    <div class="abs center-x huge stroke" id="l-count" style="top:1090px;font-size:120px;color:#fff;letter-spacing:-2px">100.000+</div>
+    <svg class="abs chart" id="l-chart" style="left:90px;top:630px;width:900px;height:600px" viewBox="0 0 900 600">
+      <rect x="0" y="0" width="900" height="600" rx="34" fill="#FFFDF7" stroke="#2A1A14" stroke-width="6"/>
+      <line x1="120" y1="80" x2="120" y2="480" stroke="#2A1A14" stroke-width="6" stroke-linecap="round"/>
+      <line x1="120" y1="480" x2="840" y2="480" stroke="#2A1A14" stroke-width="6" stroke-linecap="round"/>
+      <text x="480" y="555" text-anchor="middle" font-size="38" fill="#2A1A14">ÜRETİM ADEDİ →</text>
+      <text x="70" y="280" text-anchor="middle" font-size="34" fill="#2A1A14" transform="rotate(-90 70 280)">TİŞÖRT BAŞI MALİYET</text>
+      <path id="l-curve" d="M140,110 C260,360 420,420 820,450" fill="none" stroke="#D64541" stroke-width="14" stroke-linecap="round"/>
+      <circle id="l-head" r="20" fill="#F2C14E" stroke="#2A1A14" stroke-width="6" cx="140" cy="110"/>
+    </svg>
+    <div class="abs" id="l-down" style="left:640px;top:660px;font-weight:900;font-size:200px;color:var(--green);-webkit-text-stroke:10px #2A1A14;paint-order:stroke fill">↓</div>
+  </section>
+
+  <!-- FİŞ -->
+  <section class="scene dots" id="s-fis">
+    <div class="abs" id="receipt">
+      <h1>ECE'NİN FİŞİ</h1>
+      <div class="sub">14.12.2026 · FİŞ NO: 0001</div>
+      <div class="hr"></div>
+      <div class="row" data-k="0"><span class="l">ZARA TİŞÖRT</span><span class="fill"></span><span class="r">1.290,00 TL</span></div>
+      <div class="row" data-k="1"><span class="l">Sahibi</span><span class="fill"></span><span class="r">INDITEX</span></div>
+      <div class="row" data-k="2"><span class="l">Her 100 TL satıştan</span><span class="fill"></span><span class="r"></span></div>
+      <div class="row" data-k="3"><span class="l">&nbsp;&nbsp;net kâr</span><span class="fill"></span><span class="r">~15 TL</span></div>
+      <div class="row total zara" data-k="4"><span class="l">ZARA'YA KALAN</span><span class="fill"></span><span class="r">≈190 TL</span></div>
+      <div class="hr" data-k="5"></div>
+      <div class="row" data-k="6"><span class="l">LCW TİŞÖRT</span><span class="fill"></span><span class="r">199,00 TL</span></div>
+      <div class="row gray" data-k="7"><span class="l">Net kâr</span><span class="fill"></span><span class="r">AÇIKLANMIYOR</span></div>
+      <div class="row" data-k="8"><span class="l">Ucuz giyimde marj</span><span class="fill"></span><span class="r">İNCE</span></div>
+      <div class="row total lcw" data-k="9"><span class="l">LCW'YE KALAN</span><span class="fill"></span><span class="r">≈10–20 TL*</span></div>
+      <div class="foot" data-k="10">* tahmin · Kaynak: Inditex 2024 yıllık raporu</div>
+    </div>
+    <div class="abs stamp" id="f-stamp" style="left:560px;top:1000px;color:var(--red);border-color:var(--red);background:rgba(255,253,247,.6)">TAHMİN</div>
+  </section>
+
+  <!-- TWIST -->
+  <section class="scene dots" id="s-twist">
+    <div class="abs center-x" id="t-ban" style="top:270px"><span class="pill" style="background:var(--red);color:#fff;font-size:84px;padding:18px 48px">Ama dikkat!</span></div>
+    <div class="abs card" id="t-L" style="left:60px;top:470px;width:460px;height:760px;padding:30px;text-align:center">
+      <span class="pill" style="background:var(--zara);color:#fff">Zara</span>
+      <div id="t-teeL" style="width:300px;height:300px;margin:40px auto 10px"></div>
+      <div style="font-weight:900;font-size:58px">1 tişört</div>
+      <div style="font-weight:900;font-size:50px;color:var(--green);margin-top:18px">≈190 TL</div>
+    </div>
+    <div class="abs card" id="t-R" style="left:560px;top:470px;width:460px;height:760px;padding:30px;text-align:center">
+      <span class="pill" style="background:var(--lcw);color:#fff">LCW</span>
+      <div id="t-grid" style="position:relative;width:400px;height:330px;margin:30px auto 0"></div>
+      <div id="t-mil" style="font-weight:900;font-size:58px">1.000.000</div>
+      <div style="font-weight:900;font-size:40px;margin-top:2px">tişört</div>
+    </div>
+  </section>
+
+  <!-- OUTRO -->
+  <section class="scene dots" id="s-outro">
+    <div class="abs card" id="o-bub" style="left:120px;top:230px;width:840px;padding:30px 40px;text-align:center;font-weight:900;font-size:60px;line-height:1.1;text-transform:uppercase">Sen hangisine para verirsin?</div>
+    <div class="abs" id="o-ece" style="left:250px;top:440px;width:580px;height:696px"></div>
+    <div class="abs" id="o-b1" style="left:120px;top:1170px"><span class="pill" style="background:var(--zara);color:#fff;font-size:64px;padding:18px 60px">Zara</span></div>
+    <div class="abs" id="o-b2" style="left:620px;top:1170px"><span class="pill" style="background:var(--lcw);color:#fff;font-size:64px;padding:18px 70px">LCW</span></div>
+    <div class="abs" id="o-rcL" style="left:340px;top:760px;width:200px;height:250px;background:var(--paper);border:6px solid var(--ink);border-right:none;font-family:monospace;font-size:22px;padding:20px 12px;overflow:hidden">ECE'NİN<br>FİŞİ<br>------<br>ZARA<br>LCW<br>------</div>
+    <div class="abs" id="o-rcR" style="left:540px;top:760px;width:200px;height:250px;background:var(--paper);border:6px solid var(--ink);border-left:3px dashed var(--ink);font-family:monospace;font-size:22px;padding:20px 12px;overflow:hidden">&nbsp;<br>&nbsp;<br>------<br>190 TL<br>10–20<br>------</div>
+    <div class="abs" id="o-end" style="left:0;top:0;width:1080px;height:1920px;background:var(--ink)">
+      <div id="o-endEce" style="position:absolute;left:340px;top:430px;width:400px;height:480px"></div>
+      <div style="position:absolute;left:0;width:1080px;top:960px;text-align:center;color:var(--cream);font-weight:900;font-size:90px;letter-spacing:6px">ECE</div>
+      <div style="position:absolute;left:0;width:1080px;top:1070px;text-align:center;color:var(--yellow);font-weight:800;font-size:46px;letter-spacing:4px">ETİKETİN ARKASI</div>
+      <div id="o-sub" style="position:absolute;left:0;width:1080px;top:1190px;text-align:center"><span class="pill" style="background:var(--red);color:#fff;border-color:#fff;font-size:56px">Abone ol</span></div>
+    </div>
+  </section>
+
+  <div id="badge"><div class="face"></div><div class="name">ECE</div></div>
+  <div id="captions"></div>
+</div>
+
+<script>
+const TEE = `<svg viewBox="0 0 200 200"><path d="M62,22 L86,12 Q100,30 114,12 L138,22 L186,52 L164,90 L146,80 L146,186 L54,186 L54,80 L36,90 L14,52 Z" fill="#FFFDF7" stroke="#2A1A14" stroke-width="7" stroke-linejoin="round"/><path d="M86,12 Q100,30 114,12" fill="none" stroke="#2A1A14" stroke-width="5"/></svg>`;
+const TEE_MINI = (c) => `<svg viewBox="0 0 200 200" style="width:100%;height:100%"><path d="M62,22 L86,12 Q100,30 114,12 L138,22 L186,52 L164,90 L146,80 L146,186 L54,186 L54,80 L36,90 L14,52 Z" fill="${c}" stroke="#2A1A14" stroke-width="12" stroke-linejoin="round"/></svg>`;
+const TAG = (txt, color) => `<svg viewBox="0 0 320 160"><path d="M52,14 L298,14 Q308,14 308,24 L308,136 Q308,146 298,146 L52,146 L8,80 Z" fill="${color}" stroke="#2A1A14" stroke-width="7" stroke-linejoin="round"/><circle cx="44" cy="80" r="11" fill="#EFE6D2" stroke="#2A1A14" stroke-width="5"/><text x="184" y="104" text-anchor="middle" font-family="Inter" font-weight="900" font-size="68" fill="#2A1A14">${txt}</text></svg>`;
+
+let TL, CUES = [], ECES = [], CHUNKS = [];
+const $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, t0, d = 0.35) => cl((t - t0) / d);
+const eob = (x) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const eoc = (x) => 1 - Math.pow(1 - x, 3);
+function S(el, { x = 0, y = 0, s = 1, r = 0, o = 1, sx = null } = {}) {
+  el.style.transform = `translate(${x}px,${y}px) scale(${sx === null ? s : sx},${s}) rotate(${r}deg)`;
+  el.style.opacity = o;
+}
+// pop in at t0 (scale overshoot), hidden before
+function pop(el, t, t0, extra = {}) {
+  if (t < t0) return S(el, { o: 0 });
+  const p = prog(t, t0, 0.42);
+  S(el, Object.assign({ s: 0.25 + 0.75 * eob(p), o: cl(p * 4) }, extra));
+}
+function slideUp(el, t, t0, extra = {}) {
+  if (t < t0) return S(el, { o: 0 });
+  const p = eoc(prog(t, t0, 0.35));
+  S(el, Object.assign({ y: (1 - p) * 120, o: p }, extra));
+}
+function hideAfter(el, t, t1) { if (t >= t1) { const p = prog(t, t1, 0.2); el.style.opacity = Math.min(+el.style.opacity, 1 - p); } }
+
+const normW = (w) => w.toLocaleLowerCase('tr').replace(/[’]/g, "'").replace(/[^0-9a-zçğıöşü]/g, '');
+function segIdx(id) { return TL.segments.findIndex((s) => s.id === id); }
+function W(seg, word, nth = 1) {
+  const si = segIdx(seg); const target = normW(word); let n = 0;
+  for (const tk of TL.tokens) if (tk.seg === si && normW(tk.text) === target && ++n === nth) return tk.start;
+  for (const tk of TL.tokens) if (tk.seg === si && normW(tk.text).startsWith(target) && ++n >= nth) return tk.start;
+  console.warn('word not found', seg, word); return TL.segments[si].start;
+}
+const SEG = (id) => TL.segments[segIdx(id)];
+function cue(t, name, gain = 1) { CUES.push({ t: +t.toFixed(3), sfx: name, gain }); }
+
+/* ---------- Ece ---------- */
+function mountEce(container, svg) {
+  container.innerHTML = svg;
+  const root = container.querySelector('svg');
+  root.style.width = '100%'; root.style.height = '100%'; root.style.overflow = 'visible';
+  const e = { root, closed: root.querySelector('.mouth-closed'), open: root.querySelector('.mouth-open'),
+    mo: root.querySelector('.mo'), eyes: [...root.querySelectorAll('.eye')], brows: [...root.querySelectorAll('.brow')] };
+  ECES.push(e); return e;
+}
+function animEce(e, t) {
+  const f = Math.min(TL.amp.length - 1, Math.max(0, Math.round(t * TL.fps)));
+  const a = (TL.amp[f] + (TL.amp[f - 1] || 0) * 0.5) / 1.5;
+  e.open.setAttribute('opacity', a > 0.06 ? 1 : 0);
+  e.closed.setAttribute('opacity', a > 0.06 ? 0 : 1);
+  e.mo.setAttribute('ry', (5 + 15 * a).toFixed(1));
+  e.mo.setAttribute('rx', (17 + 7 * a).toFixed(1));
+  const ph = t % 3.4, blink = ph > 3.25 ? 0.12 : 1;
+  e.eyes.forEach((g, i) => { const x = i ? 345 : 255; g.setAttribute('transform', `translate(${x},300) scale(1,${blink})`); });
+  const lift = a > 0.5 ? -4 : 0;
+  e.brows.forEach((b) => b.setAttribute('transform', `translate(0,${lift})`));
+  e.root.style.transform = `rotate(${Math.sin(t * 1.7) * 1.6}deg) translateY(${Math.sin(t * 2.3) * 4}px)`;
+  e.root.style.transformOrigin = '50% 80%';
+}
+
+/* ---------- build ---------- */
+function init(tl, eceSvg) {
+  TL = tl; CUES = []; ECES = [];
+  ['h-teeL', 'h-teeR', 't-teeL'].forEach((id) => $(id).innerHTML = TEE);
+  $('h-tagL').innerHTML = TAG('199 TL', '#F2C14E');
+  $('h-tagR').innerHTML = TAG('1.290 TL', '#FFFDF7');
+  mountEce($('i-ece'), eceSvg);
+  mountEce($('o-ece'), eceSvg);
+  mountEce($('o-endEce'), eceSvg);
+  const be = mountEce(document.querySelector('#badge .face'), eceSvg);
+  Object.assign(be.root.style, { width: '280px', height: '336px', margin: '-78px 0 0 -82px' });
+  // speed lines
+  $('z-lines').innerHTML = [0, 1, 2].map((i) => `<div class="sl" style="position:absolute;left:0;top:${30 + i * 45}px;height:14px;width:${220 - i * 50}px;background:var(--yellow);border-radius:7px"></div>`).join('');
+  // countries
+  ['İSPANYA', 'PORTEKİZ', 'FAS', 'TÜRKİYE'].forEach((c, i) => {
+    $('z-c' + i).innerHTML = `<div class="card" style="display:flex;align-items:center;gap:22px;padding:26px 30px"><div style="width:56px;height:56px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:6px solid var(--ink);flex:none"></div><div style="font-weight:900;font-size:50px">${c}</div></div>`;
+  });
+  ['Az üret', 'Hızlı sat', 'Az indirim'].forEach((c, i) => {
+    $('z-r' + i).innerHTML = `<div class="card" style="display:flex;align-items:center;gap:30px;padding:26px 40px"><div style="width:86px;height:86px;border-radius:50%;background:var(--green);border:6px solid var(--ink);color:#fff;font-weight:900;font-size:60px;display:flex;align-items:center;justify-content:center;flex:none">✓</div><div style="font-weight:900;font-size:66px;text-transform:uppercase">${c}</div></div>`;
+  });
+  // grids of tees
+  let g = '';
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) g += `<div class="gt" style="position:absolute;left:${c * 100}px;top:${r * 90}px;width:96px;height:86px">${TEE_MINI('#FFFDF7')}</div>`;
+  $('l-grid').innerHTML = g;
+  g = '';
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 10; c++) g += `<div class="gt" style="position:absolute;left:${c * 40}px;top:${r * 41}px;width:40px;height:40px">${TEE_MINI(['#FFFDF7', '#F2C14E', '#9DB8E8'][(r * 3 + c) % 3])}</div>`;
+  $('t-grid').innerHTML = g;
+  const len = $('l-curve').getTotalLength();
+  $('l-curve').style.strokeDasharray = len;
+  buildCaptions();
+  buildCues();
+  return { duration: TL.duration, fps: TL.fps, cues: CUES };
+}
+
+function buildCaptions() {
+  CHUNKS = [];
+  let cur = [];
+  const flush = () => { if (cur.length) CHUNKS.push(cur); cur = []; };
+  TL.tokens.forEach((tk, i) => {
+    const prev = TL.tokens[i - 1];
+    if (prev && prev.seg !== tk.seg) flush();
+    cur.push(tk);
+    const len = cur.reduce((a, w) => a + w.text.length, 0);
+    if (/[.,?!:]$/.test(tk.text) || cur.length >= 3 || len > 17) flush();
+  });
+  flush();
+  CHUNKS.forEach((c, i) => {
+    c.start = c[0].start - 0.04;
+    const nxt = CHUNKS[i + 1];
+    c.end = nxt ? Math.min(nxt[0].start - 0.04, c[c.length - 1].end + 0.6) : c[c.length - 1].end + 0.8;
+  });
+}
+
+function buildCues() {
+  const hk = SEG('hook');
+  cue(W('hook', 'İki'), 'pop'); cue(W('hook', 'İki') + 0.15, 'pop', 0.8);
+  cue(W('hook', '199'), 'ding'); cue(W('hook', '1.290'), 'ding');
+  cue(W('hook', '1.290') + 0.5, 'thud', 0.6);
+  cue(W('hook', 'Sence') - 0.1, 'whoosh');
+  cue(SEG('intro').start - 0.2, 'whoosh', 0.8);
+  cue(W('intro', 'Bugün') - 0.1, 'whoosh');
+  cue(W('intro', 'ringde'), 'bell', 0.9);
+  cue(W('intro', 've'), 'thud');
+  cue(SEG('zara').start - 0.2, 'whoosh', 0.8);
+  cue(W('zara', 'hız.'), 'thud');
+  cue(W('zara', 'haftada'), 'ding', 0.7);
+  ['üretimin', 'yakın'].forEach(() => {});
+  for (let i = 0; i < 4; i++) cue(W('zara', 'yakın') + i * 0.18, 'pop', 0.7);
+  cue(W('zara', 'Az'), 'pop'); cue(W('zara', 'çabuk'), 'pop'); cue(W('zara', 'indirime'), 'pop');
+  cue(SEG('lcw').start - 0.2, 'whoosh', 0.8);
+  cue(W('lcw', 'adet'), 'thud');
+  cue(W('lcw', 'yüz'), 'tick', 0.8);
+  cue(W('lcw', 'Adet', 2) - 0.1, 'whoosh', 0.7);
+  cue(W('lcw', 'düşüyor'), 'ding', 0.7);
+  cue(SEG('fis').start - 0.2, 'whoosh', 0.8);
+  fisTimes().forEach((t, k) => { if (k !== 5) cue(t, k === 4 || k === 9 ? 'kaching' : 'printer', k === 4 || k === 9 ? 0.9 : 0.8); });
+  cue(fisTimes()[9] + 0.5, 'thud', 0.8);
+  cue(SEG('twist').start - 0.15, 'thud');
+  cue(W('twist', 'Zara'), 'pop'); cue(W('twist', 'LCW'), 'pop'); cue(W('twist', 'milyon'), 'kaching', 0.8);
+  cue(SEG('outro').start - 0.2, 'whoosh', 0.8);
+  cue(W('outro', 'Yorumlara'), 'pop'); cue(W('outro', 'Yorumlara') + 0.15, 'pop');
+  cue(W('outro', 'kestim.'), 'rip');
+  cue(SEG('outro').end + 0.45, 'ding', 0.8);
+}
+
+function fisTimes() {
+  return [W('fis', "Zara'nın"), W('fis', 'Inditex,'), W('fis', '100'), W('fis', '15'), W('fis', '190'),
+    W('fis', 'LCW') - 0.15, W('fis', 'LCW'), W('fis', 'açıklamıyor.'), W('fis', 'ince.'), W('fis', '10'), W('fis', '10') + 0.7];
+}
+
+/* ---------- scenes ---------- */
+const ORDER = ['hook', 'intro', 'zara', 'lcw', 'fis', 'twist', 'outro'];
+function sceneWindow(id) {
+  const i = ORDER.indexOf(id);
+  const s = i === 0 ? -1 : SEG(id).start - 0.22;
+  const e = i === ORDER.length - 1 ? 1e9 : SEG(ORDER[i + 1]).start - 0.22 + 0.3;
+  return [s, e];
+}
+
+function hook(t) {
+  const t1 = W('hook', 'İki'), t199 = W('hook', '199'), t1290 = W('hook', '1.290'), tq = W('hook', 'Sence');
+  slideUp($('h-t1'), t, t1 - 0.1); hideAfter($('h-t1'), t, t1290 + 0.35);
+  pop($('h-t2'), t, t1290 + 0.4);
+  const wob = t > tq ? Math.sin((t - tq) * 18) * 5 * Math.exp(-(t - tq) * 2.5) : 0;
+  pop($('h-teeL'), t, t1, { r: wob - 4 }); pop($('h-teeR'), t, t1 + 0.15, { r: -wob + 4 });
+  [[$('h-tagL'), t199], [$('h-tagR'), t1290]].forEach(([el, t0]) => {
+    if (t < t0) return S(el, { o: 0 });
+    const d = t - t0;
+    S(el, { s: 0.3 + 0.7 * eob(prog(t, t0, 0.4)), o: cl(d * 5), r: 14 * Math.exp(-d * 3) * Math.sin(d * 11) - 6 });
+  });
+  pop($('h-q'), t, tq, { r: Math.sin(t * 4) * 6 });
+  slideUp($('h-t3'), t, tq + 0.3);
+}
+
+function intro(t) {
+  const sg = SEG('intro'), tb = W('intro', 'Bugün');
+  const pe = eoc(prog(t, sg.start - 0.15, 0.45));
+  S($('i-ece'), { y: (1 - pe) * 700, o: 1 });
+  animEce(ECES[0], t);
+  pop($('i-name'), t, W('intro', 'Ece,'));
+  slideUp($('i-sub'), t, W('intro', 'etiketin'));
+  const ps = eoc(prog(t, tb - 0.1, 0.4));
+  S($('i-left'), { x: -(1 - ps) * 560, o: t < tb - 0.1 ? 0 : 1 });
+  S($('i-right'), { x: (1 - ps) * 560, o: t < tb - 0.1 ? 0 : 1 });
+  slideUp($('i-ring'), t, tb + 0.1);
+  pop($('i-zara'), t, W('intro', 'Zara'));
+  pop($('i-lcw'), t, W('intro', 'LCW.'));
+  const tv = W('intro', 've');
+  pop($('i-vs'), t, tv, { r: t > tv ? Math.sin((t - tv) * 20) * 10 * Math.exp(-(t - tv) * 4) : 0 });
+}
+
+function zara(t) {
+  const sg = SEG('zara'), th = W('zara', 'hız.'), ta = W('zara', 'Yeni'), tb = W('zara', 'üretimin'), tc = W('zara', 'Az');
+  slideUp($('z-lbl'), t, sg.start - 0.1);
+  pop($('z-big'), t, th, { x: t > th ? Math.max(0, 1 - (t - th) * 4) * -120 : 0 });
+  document.querySelectorAll('#z-lines .sl').forEach((el, i) => {
+    const p = t - th; el.style.opacity = p > 0 ? 1 : 0;
+    el.style.transform = `translateX(${p > 0 ? ((p * 900 + i * 140) % 360) - 120 : 0}px)`;
+  });
+  // A
+  slideUp($('z-a'), t, ta - 0.05); hideAfter($('z-a'), t, tb - 0.1);
+  const pr = eoc(prog(t, ta + 0.2, 1.4));
+  $('z-bar').style.width = (pr * 740) + 'px';
+  $('z-dot').style.left = (pr * 740) + 'px';
+  pop($('z-weeks'), t, W('zara', 'haftada'));
+  // B
+  slideUp($('z-b-t'), t, tb); hideAfter($('z-b-t'), t, tc - 0.1);
+  const ty = W('zara', 'yakın');
+  for (let i = 0; i < 4; i++) { pop($('z-c' + i), t, ty + i * 0.18); hideAfter($('z-c' + i), t, tc - 0.1); }
+  // C
+  pop($('z-r0'), t, tc); pop($('z-r1'), t, W('zara', 'çabuk')); pop($('z-r2'), t, W('zara', 'indirime'));
+}
+
+function lcw(t) {
+  const sg = SEG('lcw'), ta = W('lcw', 'adet'), tt = W('lcw', 'Tek'), ty = W('lcw', 'yüz'), t2 = W('lcw', 'Adet', 2), td = W('lcw', 'düşüyor');
+  slideUp($('l-lbl'), t, sg.start - 0.1);
+  pop($('l-big'), t, ta);
+  const cells = document.querySelectorAll('#l-grid .gt');
+  const n = t < tt ? 0 : Math.min(cells.length, Math.floor(Math.pow(2, (t - tt) * 4.2)));
+  cells.forEach((c, i) => { const on = i < n; c.style.opacity = on ? 1 : 0; c.style.transform = on ? 'scale(1)' : 'scale(.3)'; });
+  $('l-grid').style.opacity = t >= t2 - 0.1 ? Math.max(0, 1 - (t - t2 + 0.1) * 5) : 1;
+  const el = $('l-count');
+  if (t < ty) S(el, { o: 0 }); else {
+    const p = eoc(prog(t, ty, 0.8)); el.textContent = Math.round(p * 100000).toLocaleString('tr-TR') + (p >= 1 ? '+' : '');
+    S(el, { s: 0.6 + 0.4 * eob(prog(t, ty, 0.4)), o: 1 });
+  }
+  hideAfter(el, t, t2 - 0.1);
+  slideUp($('l-chart'), t, t2);
+  const c = $('l-curve'), len = parseFloat(c.style.strokeDasharray);
+  const pc = eoc(prog(t, t2 + 0.2, Math.max(0.6, td - t2)));
+  c.style.strokeDashoffset = len * (1 - pc);
+  const pt = c.getPointAtLength(len * pc);
+  $('l-head').setAttribute('cx', pt.x); $('l-head').setAttribute('cy', pt.y);
+  pop($('l-down'), t, td, { y: t > td ? Math.sin((t - td) * 6) * 10 : 0 });
+}
+
+function fis(t) {
+  const sg = SEG('fis');
+  slideUp($('receipt'), t, sg.start - 0.2);
+  const T = fisTimes();
+  document.querySelectorAll('#receipt [data-k]').forEach((row) => {
+    const k = +row.dataset.k, t0 = T[k];
+    if (t < t0) { row.style.visibility = 'hidden'; return; }
+    row.style.visibility = 'visible';
+    const p = eoc(prog(t, t0, 0.35));
+    row.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+    if (row.classList.contains('total')) row.style.transform = `scale(${0.9 + 0.1 * eob(prog(t, t0, 0.4))})`;
+  });
+  // hide rows that haven't printed so the paper grows as it prints
+  const visible = T.filter((x) => x <= t).length;
+  document.querySelectorAll('#receipt [data-k]').forEach((row) => { row.style.display = +row.dataset.k < Math.max(1, visible) ? '' : 'none'; });
+  pop($('f-stamp'), t, T[9] + 0.5, { r: -12 });
+  const rh = $('receipt').offsetHeight;
+  $('f-stamp').style.top = (230 + rh + 6) + 'px';
+}
+
+function twist(t) {
+  const sg = SEG('twist'), tz = W('twist', 'Zara'), tl = W('twist', 'LCW'), tm = W('twist', 'milyon');
+  const ta = sg.start;
+  pop($('t-ban'), t, ta - 0.1, { x: t > ta ? Math.sin((t - ta) * 40) * 12 * Math.exp(-(t - ta) * 5) : 0 });
+  slideUp($('t-L'), t, tz - 0.05);
+  slideUp($('t-R'), t, tl - 0.05);
+  const cells = document.querySelectorAll('#t-grid .gt');
+  const n = t < tl ? 0 : Math.min(cells.length, Math.floor(Math.pow(2, (t - tl) * 5)));
+  cells.forEach((c, i) => { c.style.opacity = i < n ? 1 : 0; });
+  pop($('t-mil'), t, tm);
+}
+
+function outro(t) {
+  const sg = SEG('outro'), ty = W('outro', 'Yorumlara'), tf = W('outro', 'fişi'), tk = W('outro', 'kestim.');
+  pop($('o-bub'), t, sg.start - 0.1);
+  slideUp($('o-ece'), t, sg.start - 0.2); animEce(ECES[1], t);
+  pop($('o-b1'), t, ty); pop($('o-b2'), t, ty + 0.15);
+  const pf = eoc(prog(t, tf - 0.25, 0.35));
+  ['o-rcL', 'o-rcR'].forEach((id, i) => {
+    const el = $(id);
+    if (t < tf - 0.25) return S(el, { o: 0 });
+    const sep = t > tk ? eoc(prog(t, tk, 0.5)) : 0;
+    const dir = i ? 1 : -1;
+    S(el, { y: (1 - pf) * 400 + sep * 160, x: dir * sep * 140, r: dir * sep * 18, o: 1 - cl((t - tk - 0.35) * 4) });
+  });
+  const te = sg.end + 0.45;
+  const pe = eoc(prog(t, te, 0.35));
+  S($('o-end'), { y: (1 - pe) * 1920, o: t < te ? 0 : 1 });
+  animEce(ECES[2], t);
+  pop($('o-sub'), t, te + 0.3, { s: 1 });
+}
+
+const SCENES = { hook, intro, zara, lcw, fis, twist, outro };
+
+function captions(t) {
+  const box = $('captions');
+  const c = CHUNKS.find((ch) => t >= ch.start && t < ch.end);
+  if (!c) { box.innerHTML = ''; box.dataset.k = ''; return; }
+  const key = String(CHUNKS.indexOf(c));
+  if (box.dataset.k !== key) {
+    box.innerHTML = c.map((w) => `<span class="w">${w.text.replace(/[.,:;]+$/, '')}</span>`).join(' ');
+    box.dataset.k = key;
+  }
+  const p = eob(prog(t, c.start, 0.18));
+  box.style.transform = `scale(${0.8 + 0.2 * p})`;
+  box.querySelectorAll('.w').forEach((el, i) => {
+    const w = c[i]; const on = t >= w.start - 0.02 && (t < w.end + 0.05 || (i === c.length - 1));
+    const active = t >= w.start - 0.02 && (!c[i + 1] || t < c[i + 1].start - 0.02);
+    el.classList.toggle('on', active);
+    el.style.transform = active ? `scale(${1 + 0.1 * (1 - prog(t, w.start, 0.2))})` : 'scale(1)';
+  });
+  // hide the big captions behind the end card
+  box.style.opacity = t > SEG('outro').end + 0.45 ? 0 : 1;
+}
+
+function render(t) {
+  for (const id of ORDER) {
+    const [s, e] = sceneWindow(id);
+    const el = $('s-' + id);
+    const on = t >= s && t < e;
+    el.style.display = on ? 'block' : 'none';
+    if (on) {
+      const p = eoc(prog(t, s, 0.25));
+      el.style.transform = id === 'hook' ? '' : `translateY(${(1 - p) * 140}px)`;
+      el.style.opacity = id === 'hook' ? 1 : p;
+      SCENES[id](t);
+    }
+  }
+  // dotted backgrounds drift slowly
+  document.querySelectorAll('.dots').forEach((d) => d.style.backgroundPosition = `${(t * 14) % 34}px ${(t * 22) % 34}px`);
+  const showBadge = t >= SEG('zara').start - 0.2 && t < SEG('outro').start - 0.2;
+  $('badge').style.opacity = showBadge ? 1 : 0;
+  if (showBadge) animEce(ECES[3], t);
+  captions(t);
+}
+window.init = init; window.render = render;
+</script>
+</body>
+</html>

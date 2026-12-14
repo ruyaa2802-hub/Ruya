@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" class="ece">
+  <g stroke="#2A1A14" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- hair (back) -->
+    <path fill="#3B2418" d="M150,300 C138,150 228,92 300,92 C372,92 462,150 450,300 L458,468 C424,500 382,505 360,482 L240,482 C218,505 176,500 142,468 Z"/>
+    <!-- sweater -->
+    <path fill="#D9A441" d="M84,722 C92,602 150,522 240,500 L360,500 C450,522 508,602 516,722 Z"/>
+    <path fill="none" stroke-width="3" opacity=".5" d="M170,640 L170,722 M430,640 L430,722"/>
+    <!-- neck -->
+    <path fill="#D8946F" d="M262,392 L338,392 L340,488 L260,488 Z"/>
+    <!-- turtleneck -->
+    <path fill="#C99235" d="M244,468 Q300,498 356,468 L364,522 Q300,548 236,522 Z"/>
+    <!-- ears + hoops -->
+    <ellipse fill="#E8B08C" cx="184" cy="316" rx="17" ry="25"/>
+    <ellipse fill="#E8B08C" cx="416" cy="316" rx="17" ry="25"/>
+    <circle fill="none" stroke="#E0B23A" stroke-width="5" cx="182" cy="354" r="12"/>
+    <circle fill="none" stroke="#E0B23A" stroke-width="5" cx="418" cy="354" r="12"/>
+    <!-- face -->
+    <ellipse fill="#E8B08C" cx="300" cy="300" rx="118" ry="134"/>
+    <!-- side strands -->
+    <path fill="#3B2418" d="M184,246 C170,320 174,392 192,440 L166,452 C144,384 146,300 184,246 Z"/>
+    <path fill="#3B2418" d="M416,246 C430,320 426,392 408,440 L434,452 C456,384 454,300 416,246 Z"/>
+    <!-- bangs -->
+    <path fill="#3B2418" d="M178,258 C180,150 256,118 300,120 C352,118 424,150 424,260 C404,222 370,200 336,192 C322,218 268,230 226,218 C204,228 188,242 178,258 Z"/>
+    <!-- brows -->
+    <path class="brow" fill="none" stroke-width="6" d="M226,252 Q252,240 278,250"/>
+    <path class="brow" fill="none" stroke-width="6" d="M322,250 Q348,240 374,252"/>
+    <!-- eyes -->
+    <g class="eyes">
+      <g class="eye" transform="translate(255,300)"><ellipse fill="#2A1A14" rx="11" ry="14" stroke="none"/><circle fill="#fff" stroke="none" cx="4" cy="-5" r="3.5"/></g>
+      <g class="eye" transform="translate(345,300)"><ellipse fill="#2A1A14" rx="11" ry="14" stroke="none"/><circle fill="#fff" stroke="none" cx="4" cy="-5" r="3.5"/></g>
+    </g>
+    <!-- glasses -->
+    <circle fill="rgba(255,255,255,.14)" cx="255" cy="302" r="40"/>
+    <circle fill="rgba(255,255,255,.14)" cx="345" cy="302" r="40"/>
+    <path fill="none" d="M293,298 Q300,288 307,298 M215,296 L190,288 M385,296 L410,288"/>
+    <!-- nose + cheeks -->
+    <path fill="none" stroke-width="4" d="M300,322 Q290,344 304,348"/>
+    <ellipse fill="#E58F7E" stroke="none" opacity=".45" cx="228" cy="352" rx="22" ry="12"/>
+    <ellipse fill="#E58F7E" stroke="none" opacity=".45" cx="372" cy="352" rx="22" ry="12"/>
+    <!-- mouth: closed smile + open shape (scaled by voice) -->
+    <path class="mouth-closed" fill="none" stroke-width="5" d="M274,378 Q300,396 326,378"/>
+    <g class="mouth-open" transform="translate(300,382)" opacity="0">
+      <ellipse class="mo" fill="#7A2E2A" rx="24" ry="14" stroke-width="4"/>
+      <ellipse fill="#D9696A" stroke="none" cx="0" cy="7" rx="12" ry="5"/>
+    </g>
+  </g>
+</svg>

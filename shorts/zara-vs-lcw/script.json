@@ -1,0 +1,14 @@
+{
+  "title": "1.290 TL vs 199 TL: Asıl Parayı Hangisi Kazanıyor?",
+  "voice": "tr-TR-EmelNeural",
+  "rate": "+14%",
+  "segments": [
+    {"id": "hook",   "text": "İki beyaz tişört. Biri 199 lira, biri 1.290 lira. Sence hangisi daha çok kazandırıyor?"},
+    {"id": "intro",  "text": "Ben Ece, etiketin arkasına bakıyoruz. Bugün ringde Zara ve LCW."},
+    {"id": "zara",   "text": "Zara'nın sırrı hız. Yeni bir modeli birkaç haftada rafa çıkarıyor, üretimin büyük kısmı yakın ülkelerde. Az üretiyor, çabuk satıyor, indirime az ürün kalıyor."},
+    {"id": "lcw",    "text": "LCW'nin sırrı adet. Tek bir modelden yüz binlerce üretiyor. Adet arttıkça tişört başına maliyet düşüyor."},
+    {"id": "fis",    "text": "Şimdi Ece'nin Fişi. Zara'nın sahibi Inditex, her 100 liralık satıştan yaklaşık 15 lira net kâr ediyor. Yani 1.290'lık tişörtten 190 lira civarı. LCW rakamlarını açıklamıyor. Ama ucuz giyimde kâr payı çok daha ince. 199'luk tişörtten belki 10 ile 20 lira kalıyor."},
+    {"id": "twist",  "text": "Ama dikkat: Zara bir tişörtten kazanıyor, LCW bir milyon tişörtten."},
+    {"id": "outro",  "text": "Sen hangisine para verirsin? Yorumlara yaz. Ben Ece, fişi kestim."}
+  ]
+}
